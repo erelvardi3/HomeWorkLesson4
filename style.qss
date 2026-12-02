@@ -1,0 +1,134 @@
+QWidget#centralWidget,
+QDialog#aboutDialog {
+    background-color: #f3f6fa;
+    color: #17243b;
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 13px;
+}
+
+QLabel#pageTitle {
+    color: #14213a;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+QLabel#pageSubtitle,
+QLabel#aboutDescription {
+    color: #68758a;
+    font-size: 13px;
+}
+
+QFrame#card {
+    background-color: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+}
+
+QLabel#sectionTitle {
+    color: #1c2b45;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+QLabel#fileStatus {
+    color: #68758a;
+    font-size: 12px;
+}
+
+QLabel#subtleText {
+    color: #8995a8;
+    font-size: 11px;
+}
+
+QLabel#fieldLabel {
+    color: #43516a;
+    font-weight: 600;
+}
+
+QPushButton {
+    min-height: 38px;
+    padding: 0 17px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+QPushButton#primaryButton {
+    background-color: #315fe8;
+    color: #ffffff;
+}
+
+QPushButton#primaryButton:hover {
+    background-color: #244fd0;
+}
+
+QPushButton#primaryButton:pressed {
+    background-color: #1d43b7;
+}
+
+QPushButton#secondaryButton {
+    background-color: #ffffff;
+    border-color: #dce4ef;
+    color: #34445f;
+}
+
+QPushButton#secondaryButton:hover {
+    background-color: #f7f9fc;
+    border-color: #c7d2e2;
+}
+
+QPushButton:focus,
+QSpinBox:focus,
+QLineEdit:focus {
+    border: 1px solid #6b8bf0;
+}
+
+QSpinBox,
+QLineEdit#githubUrl {
+    min-height: 38px;
+    padding: 0 10px;
+    background-color: #ffffff;
+    border: 1px solid #dce4ef;
+    border-radius: 7px;
+    color: #1c2b45;
+}
+
+QSpinBox::up-button,
+QSpinBox::down-button {
+    width: 20px;
+    border: none;
+    background: transparent;
+}
+
+QTableWidget#gradesTable {
+    background-color: #ffffff;
+    alternate-background-color: #f7f9fc;
+    border: 1px solid #edf1f6;
+    border-radius: 8px;
+    color: #273750;
+    gridline-color: transparent;
+    selection-background-color: #e8efff;
+    selection-color: #1c3e9a;
+}
+
+QHeaderView::section {
+    min-height: 38px;
+    padding: 0 12px;
+    background-color: #f3f6fa;
+    border: none;
+    border-bottom: 1px solid #e6ebf2;
+    color: #59677d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QTableWidget::item {
+    padding: 4px;
+    border: none;
+}
+
+QLabel#aboutTitle {
+    color: #14213a;
+    font-size: 22px;
+    font-weight: 700;
+}
