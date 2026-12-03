@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices, QPixmap
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -27,46 +27,6 @@ TABLE_ROW_COUNT = 50
 TABLE_HEADERS = ("ID", "Original Grades", "Corrected Grades")
 
 
-class AboutDialog(QDialog):
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setWindowTitle("About Grade Correction")
-        self.setObjectName("aboutDialog")
-        self.setModal(True)
-        self.setMinimumWidth(420)
-
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 26, 28, 24)
-        layout.setSpacing(14)
-
-        title = QLabel("Grade Correction")
-        title.setObjectName("aboutTitle")
-        layout.addWidget(title)
-
-        description = QLabel(
-            "A simple workspace for reviewing and correcting student grades."
-        )
-        description.setObjectName("aboutDescription")
-        description.setWordWrap(True)
-        layout.addWidget(description)
-
-        repository_label = QLabel("GitHub repository")
-        repository_label.setObjectName("fieldLabel")
-        layout.addWidget(repository_label)
-
-        self.github_url = QLineEdit()
-        self.github_url.setObjectName("githubUrl")
-        self.github_url.setPlaceholderText(
-            "https://github.com/your-name/your-repository"
-        )
-        layout.addWidget(self.github_url)
-
-        close_button = QPushButton("Close")
-        close_button.setObjectName("secondaryButton")
-        close_button.clicked.connect(self.accept)
-        layout.addWidget(close_button, alignment=Qt.AlignmentFlag.AlignRight)
-
-
 class GradeCorrectionWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
@@ -83,7 +43,7 @@ class GradeCorrectionWindow(QMainWindow):
 
         self._build_ui()
 
-    def _build_ui(self) -> None:
+    def _build_ui(self):
         central_widget = QWidget()
         central_widget.setObjectName("centralWidget")
         self.setCentralWidget(central_widget)
@@ -201,7 +161,7 @@ class GradeCorrectionWindow(QMainWindow):
         actions_layout.addWidget(self.update_file_button)
         root_layout.addLayout(actions_layout)
 
-    def select_csv_file(self) -> None:
+    def select_csv_file(self):
         file_path, _ = QFileDialog.getOpenFileName(
             self,
             "Select grades CSV",
@@ -216,7 +176,7 @@ class GradeCorrectionWindow(QMainWindow):
         self.file_status.setToolTip(file_path)
         self.load_grades_from_file()
 
-    def load_grades_from_file(self) -> None:
+    def load_grades_from_file(self):
         if not self.selected_file:
             return
 
@@ -246,7 +206,7 @@ class GradeCorrectionWindow(QMainWindow):
         self.populate_table()
 
 
-    def populate_table(self) -> None:
+    def populate_table(self):
         """Refresh the fixed-size table from the three grade lists."""
         columns = (
             self.student_ids,
@@ -264,7 +224,7 @@ class GradeCorrectionWindow(QMainWindow):
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 self.grades_table.setItem(row, column, item)
 
-    def apply_bonus_points(self) -> None:
+    def apply_bonus_points(self):
         bonus = self.bonus_input.value()
         updated_grades = []
 
@@ -277,7 +237,7 @@ class GradeCorrectionWindow(QMainWindow):
         self.corrected_grades = updated_grades
         self.populate_table()
 
-    def update_file(self) -> None:
+    def update_file(self):
         if not self.selected_file:
             return
 
@@ -301,7 +261,7 @@ class GradeCorrectionWindow(QMainWindow):
         if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(path.resolve()))):
             raise RuntimeError(f"Could not open updated file: {path}")
 
-    def show_about(self) -> None:
+    def show_about(self):
         if self.about_window is None:
             self.about_window = About()
         self.about_window.show()
@@ -309,7 +269,7 @@ class GradeCorrectionWindow(QMainWindow):
         self.about_window.activateWindow()
 
 
-def main() -> None:
+def main():
     app = QApplication([])
     stylesheet_path = Path(__file__).with_name("style.qss")
     app.setStyleSheet(stylesheet_path.read_text(encoding="utf-8"))
