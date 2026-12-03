@@ -214,8 +214,34 @@ class GradeCorrectionWindow(QMainWindow):
         self.load_grades_from_file()
 
     def load_grades_from_file(self) -> None:
-        """Hook for loading the selected CSV into the grade lists."""
-        pass
+        if not self.selected_file:
+            return
+
+        self.student_ids.clear()
+        self.original_grades.clear()
+        self.corrected_grades.clear()
+
+        with open(self.selected_file, 'r') as csv_file:
+            first_line = True
+            for line in csv_file:
+                clean_line = line.strip()
+                if not clean_line:
+                    continue
+
+                if first_line:
+                    first_line = False
+                    continue
+
+                parts = clean_line.split(',')
+                student_id = parts[0].strip()
+                grade = int(parts[1].strip())
+
+                self.student_ids.append(student_id)
+                self.original_grades.append(grade)
+                self.corrected_grades.append(grade)
+
+        self.populate_table()
+
 
     def populate_table(self) -> None:
         """Refresh the fixed-size table from the three grade lists."""
