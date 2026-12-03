@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtGui import QDesktopServices, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -19,6 +19,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from About import About
 
 
 TABLE_ROW_COUNT = 50
@@ -69,6 +71,7 @@ class GradeCorrectionWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
 
+        self.about_window = None
         self.student_ids = []
         self.original_grades = []
         self.corrected_grades = []
@@ -299,7 +302,11 @@ class GradeCorrectionWindow(QMainWindow):
             raise RuntimeError(f"Could not open updated file: {path}")
 
     def show_about(self) -> None:
-        AboutDialog(self).exec()
+        if self.about_window is None:
+            self.about_window = About()
+        self.about_window.show()
+        self.about_window.raise_()
+        self.about_window.activateWindow()
 
 
 def main() -> None:
