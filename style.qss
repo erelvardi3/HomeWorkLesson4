@@ -1,5 +1,4 @@
-QWidget#centralWidget,
-QDialog#aboutDialog {
+QWidget#centralWidget {
     background-color: #f3f6fa;
     color: #17243b;
     font-family: "Segoe UI", "Inter", sans-serif;
@@ -12,8 +11,7 @@ QLabel#pageTitle {
     font-weight: 700;
 }
 
-QLabel#pageSubtitle,
-QLabel#aboutDescription {
+QLabel#pageSubtitle {
     color: #68758a;
     font-size: 13px;
 }
@@ -78,13 +76,11 @@ QPushButton#secondaryButton:hover {
 }
 
 QPushButton:focus,
-QSpinBox:focus,
-QLineEdit:focus {
+QSpinBox:focus {
     border: 1px solid #6b8bf0;
 }
 
-QSpinBox,
-QLineEdit#githubUrl {
+QSpinBox {
     min-height: 38px;
     padding: 0 10px;
     background-color: #ffffff;
@@ -152,10 +148,4 @@ QScrollBar::sub-line:vertical {
 QScrollBar::add-page:vertical,
 QScrollBar::sub-page:vertical {
     background: transparent;
-}
-
-QLabel#aboutTitle {
-    color: #14213a;
-    font-size: 22px;
-    font-weight: 700;
 }
