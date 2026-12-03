@@ -28,7 +28,7 @@ TABLE_HEADERS = ("ID", "Original Grades", "Corrected Grades")
 
 
 class GradeCorrectionWindow(QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self):
         super().__init__()
 
         self.about_window = None
@@ -207,7 +207,6 @@ class GradeCorrectionWindow(QMainWindow):
 
 
     def populate_table(self):
-        """Refresh the fixed-size table from the three grade lists."""
         columns = (
             self.student_ids,
             self.original_grades,
@@ -252,7 +251,7 @@ class GradeCorrectionWindow(QMainWindow):
 
 
     @staticmethod
-    def open_updated_file(file_path: str) -> None:
+    def open_updated_file(file_path: str):
         """Open a file with the operating system's default application."""
         path = Path(file_path)
         if not path.is_file():
@@ -272,7 +271,7 @@ class GradeCorrectionWindow(QMainWindow):
 def main():
     app = QApplication([])
     stylesheet_path = Path(__file__).with_name("style.qss")
-    app.setStyleSheet(stylesheet_path.read_text(encoding="utf-8"))
+    app.setStyleSheet(stylesheet_path.read_text())
 
     window = GradeCorrectionWindow()
     window.show()
