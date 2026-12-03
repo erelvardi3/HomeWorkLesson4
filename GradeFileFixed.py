@@ -262,8 +262,17 @@ class GradeCorrectionWindow(QMainWindow):
                 self.grades_table.setItem(row, column, item)
 
     def apply_bonus_points(self) -> None:
-        """Hook for applying the entered correction points to the grades."""
-        pass
+        bonus = self.bonus_input.value()
+        updated_grades = []
+
+        for original_grade in self.original_grades:
+            new_grade = original_grade + bonus
+            if new_grade > 100:
+                new_grade = 100
+            updated_grades.append(new_grade)
+
+        self.corrected_grades = updated_grades
+        self.populate_table()
 
     def update_file(self) -> None:
         """Hook for overwriting the selected file with the corrected grades.
