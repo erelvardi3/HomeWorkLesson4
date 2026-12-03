@@ -275,12 +275,18 @@ class GradeCorrectionWindow(QMainWindow):
         self.populate_table()
 
     def update_file(self) -> None:
-        """Hook for overwriting the selected file with the corrected grades.
+        if not self.selected_file:
+            return
 
-        After implementing the write, call ``self.open_updated_file(
-        self.selected_file)`` to open the result.
-        """
-        pass
+        with open(self.selected_file, 'w') as csv_file:
+            csv_file.write('ID,Grade\n')
+            for i in range(len(self.student_ids)):
+                student_id = self.student_ids[i]
+                corrected_grade = self.corrected_grades[i]
+                csv_file.write(f"{student_id},{corrected_grade}\n")
+
+        self.open_updated_file(self.selected_file)
+
 
     @staticmethod
     def open_updated_file(file_path: str) -> None:
