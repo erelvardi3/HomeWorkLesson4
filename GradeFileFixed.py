@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 
 
 TABLE_ROW_COUNT = 50
-TABLE_HEADERS = ("ID", "Grades Original", "Corrected Grades")
+TABLE_HEADERS = ("ID", "Original Grades", "Corrected Grades")
 
 
 class AboutDialog(QDialog):
@@ -153,6 +153,9 @@ class GradeCorrectionWindow(QMainWindow):
         self.grades_table = QTableWidget(TABLE_ROW_COUNT, len(TABLE_HEADERS))
         self.grades_table.setObjectName("gradesTable")
         self.grades_table.setHorizontalHeaderLabels(TABLE_HEADERS)
+        self.grades_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOn
+        )
         self.grades_table.verticalHeader().setVisible(False)
         self.grades_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.grades_table.setSelectionBehavior(
@@ -189,7 +192,7 @@ class GradeCorrectionWindow(QMainWindow):
 
         actions_layout.addStretch()
 
-        self.update_file_button = QPushButton("File Update")
+        self.update_file_button = QPushButton("Update File")
         self.update_file_button.setObjectName("primaryButton")
         self.update_file_button.clicked.connect(self.update_file)
         actions_layout.addWidget(self.update_file_button)
